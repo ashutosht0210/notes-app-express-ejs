@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <div class="main w-full min-h-screen bg-slate-950 px-10 py-14">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12">
+
+            <div class="w-full lg:w-96 lg:shrink-0">
+                <p class="text-teal-400 text-xs font-mono tracking-[0.2em] uppercase mb-3">New entry</p>
+                <div
+                    class="bg-slate-900 p-8 rounded-2xl shadow-xl shadow-black/30 border border-slate-800 lg:sticky lg:top-14">
+                    <form action="/create" method="post" class="flex flex-col gap-5">
+                        <input name="title"
+                            class="block w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-sm placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition"
+                            type="text" placeholder="Title goes here">
+                        <textarea name="details"
+                            class="block w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-sm placeholder-slate-500 resize-none min-h-36 leading-relaxed focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition"
+                            placeholder="Write your task details here"></textarea>
+                        <input type="submit" value="Create Task"
+                            class="mt-1 px-6 py-3.5 bg-teal-500 text-slate-950 text-sm font-semibold rounded-lg cursor-pointer hover:bg-teal-400 active:scale-[0.98] transition-all tracking-wide">
+                    </form>
+                </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+                <p class="text-slate-500 text-xs font-mono tracking-[0.2em] uppercase mb-5">Tasks</p>
+                <div class="tasks grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+                    <% if(data.length>0) { %>
+                        <% data.forEach((obj)=>{ %>
+                            <div
+                                class="task px-6 py-5 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-900/60 transition">
+                                <h1 class="text-white font-medium text-base leading-snug">
+                                    <%= obj.fileName %>
+                                </h1>
+
+                                <div class="flex gap-22 items-center mt-1">
+                                    <a href="/file/<%= obj.filePath%>"
+                                        class="inline-block mt-4 text-sm text-teal-400 hover:text-teal-300 transition">read
+                                        more &rarr;</a>
+                                    <a href="/edit/<%= obj.filePath%>"
+                                        class="inline-block mt-4 text-sm text-teal-400 hover:text-teal-300 transition">edit
+                                        &rarr;</a>
+                                </div>
+                                <a href="/delete/<%= obj.filePath%>"
+                                    class="inline-block mt-4 text-sm text-red-400 hover:text-red-300 transition">delete
+                                    &rarr;</a>
+                            </div>
+                            <% }) %>
+                                <% } else { %>
+                                    <h3
+                                        class="col-span-full text-center text-slate-600 text-sm border border-dashed border-slate-800 rounded-xl py-10">
+                                        no tasks yet.</h3>
+                                    <% }%>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

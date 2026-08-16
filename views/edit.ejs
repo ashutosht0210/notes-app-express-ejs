@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Page</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-950 min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-lg bg-slate-900 p-8 rounded-2xl shadow-xl shadow-black/40 border border-slate-800">
+        <p class="text-teal-400 text-xs font-mono tracking-[0.2em] uppercase mb-8">Edit entry</p>
+
+
+        <form action="/editSubmit" method="post" class="flex flex-col gap-5">
+            <input type="hidden" name="filePath" value="<%= note.filePath %>">
+            <input name="title" value="<%= note.fileName %>"
+                class="block w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-sm placeholder-slate-500 focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition"
+                type="text" placeholder="New title">
+            <textarea name="details"
+                class="block w-full px-4 py-3.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-sm placeholder-slate-500 resize-none min-h-36 leading-relaxed focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition"
+                placeholder="New details"><%= note.fileData %></textarea>
+
+            <div class="flex gap-4 items-center mt-1">
+                <input type="submit" value="Submit"
+                    class="flex-1 px-6 py-3.5 bg-teal-500 text-slate-950 text-sm font-semibold rounded-lg cursor-pointer hover:bg-teal-400 active:scale-[0.98] transition-all tracking-wide text-center">
+                <a href="/"
+                    class="flex-1 px-6 py-3.5 bg-slate-800 text-slate-300 text-sm font-semibold rounded-lg cursor-pointer hover:bg-slate-700 hover:text-white active:scale-[0.98] transition-all tracking-wide text-center border border-slate-700">Cancel</a>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>
