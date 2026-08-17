@@ -45,6 +45,7 @@ Notes App using backend/
 │   ├── edit.ejs          # Form for editing existing notes
 │   └── show.ejs          # Full detail view for a specific note
 ├── index.js              # Server logic & Express routes
+├── LICENSE               # Open-source ISC License file
 ├── package.json          # Dependencies & npm scripts
 └── README.md             # Project documentation
 ```
